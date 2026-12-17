@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hilen is a statically typed programming language that compiles to native code through C. Read example programs and browse packages for macOS and Linux.">
+  <title>Hilen programming language</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="Hilen home"><img src="/mark.svg" alt="" width="34" height="34">hilen.dev</a>
+    <nav aria-label="Main">
+      <a href="#examples">Examples</a>
+      <a class="external" href="https://libs.hilen.dev/">Packages</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="name">
+      <div>
+        <h1 id="name">Hilen</h1>
+        <p>A statically typed programming language that compiles to native code through C.</p>
+        <p>The compiler is written in Hilen.</p>
+      </div>
+      <img src="/shape.svg" alt="" width="480" height="320">
+    </section>
+    <section id="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">Examples</h2>
+      <fieldset>
+        <legend>Choose an example</legend>
+        <input id="arrays" type="radio" name="example" checked><label for="arrays">Arrays</label>
+        <input id="structs" type="radio" name="example"><label for="structs">Structs</label>
+        <input id="errors" type="radio" name="example"><label for="errors">Errors</label>
+        <input id="hello" type="radio" name="example"><label for="hello">Hello</label>
+        <article class="arrays">
+          <div><h3>arrays.hl</h3>
+<pre><code><b>main</b> {
+    numbers = [<i>3 1 4 2</i>]
+    print(numbers.<em>map</em>(a * a))
+    print(numbers.<em>filter</em>(a &gt; <i>2</i>))
+    print(numbers.<em>fold</em>(<i>0</i>, a + b))
+    print(numbers.<em>sorted</em>)
+}</code></pre>
+          </div>
+          <div><h3>Output</h3>
+<pre>[9 1 16 4]
+[3 4]
+10
+[1 2 3 4]</pre>
+          </div>
+        </article>
+        <article class="structs">
+          <div><h3>structs.hl</h3>
+<pre><code><b>Point</b> {
+    x: <em>I64</em>
+    y: <em>I64</em>
+}
+
+<b>main</b> {
+    point = Point { x: <i>1</i> y: <i>-2</i> }
+    text = <em>json</em>(point)
+    print(text)
+    back: Point = <em>from_json</em>(text)!
+    print(back)
+    print(<em>pretty_json</em>(point))
+}</code></pre>
+          </div>
+          <div><h3>Output</h3>
+<pre>{"x":1,"y":-2}
+Point { x: 1 y: -2 }
+{
+  "x": 1,
+  "y": -2
+}</pre>
+          </div>
+        </article>
+        <article class="errors">
+          <div><h3>errors.hl</h3>
+<pre><code><em>inverse</em> F64 -&gt; Result&lt;F64&gt; = <b>if</b> a == <i>0</i> {
+    Err(<i>"Division by zero"</i>)
+} <b>else</b> {
+    Ok(<i>1</i> / a)
+}
+
+<b>main</b> {
+    print(<em>inverse</em>(<i>2</i>))
+    print(<em>inverse</em>(<i>0</i>))
+    print(<em>inverse</em>(<i>5</i>)!)
+}</code></pre>
+          </div>
+          <div><h3>Output</h3>
+<pre>Ok(0.5)
+Err("Division by zero")
+0.2</pre>
+          </div>
+        </article>
+        <article class="hello">
+          <div><h3>hello.hl</h3>
+<pre><code><b>main</b> {
+    print(<i>"hello world"</i>)
+}</code></pre>
+          </div>
+          <div><h3>Output</h3>
+<pre>hello world</pre>
+          </div>
+        </article>
+      </fieldset>
+    </section>
+    <section class="packages">
+      <div>
+        <h2>Packages</h2>
+        <p>The registry lists source files and binaries for macOS arm64 and Linux x64.</p>
+      </div>
+      <a class="external" href="https://libs.hilen.dev/">Open registry</a>
+    </section>
+  </main>
+</body>
+</html>
